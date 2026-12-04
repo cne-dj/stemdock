@@ -12,7 +12,7 @@ Free helper tool for the **Pioneer CDJ-2000NXS**.
 
 ## What you need
 
-- **Mac** with Apple chip (Windows untested)
+- **Mac** with Apple chip (M1 or newer) **or** Intel Mac: one app each (`...-macOS-AppleSilicon`, `...-macOS-Intel`). The Intel app is built and checked under Rosetta, not on a real Intel Mac. **Windows:** source package only, the app has to be built on a Windows PC (`build_win.bat`, see `BUILD-WINDOWS.md`); untested
 - Your **complete original file `C2KNXS.UPD`** (Pioneer firmware **1.44**); the mod is then version **1.43+**
 - **FAT32** USB stick
 - **rekordbox** export (folder `PIONEER/rekordbox`)
@@ -81,13 +81,33 @@ The **?** on every card shows a short help.
 
 ![Write](docs/screenshots/stems-4-write.png)
 
-1. **Write to the stick**: music and export stay **unchanged**, `exstem.pdb` is kept as `.bak`.
+1. **Write to the stick**: music and export stay **unchanged**, `exstem.pdb` is kept as `.bak`. Fixed track IDs of layers and packs are kept; if rekordbox has meanwhile given an ID to a real track, the layer or pack title automatically gets a new free ID.
 
 - Tracks with layers are in the playlist folder **STEMS**.
 - **Remove** deletes only the layers of one track.
 - **Space:** about **53 MB per minute** of music on the stick (measured: 270 MB for 5:06).
 
-## 3. Settings
+## Update the stick (after a new rekordbox export)
+
+With **STEM MODE on**, the player reads `exstem.pdb` instead of `export.pdb`. Only StemDock writes `exstem.pdb`, as a snapshot of your export. If you export again from rekordbox afterwards, new tracks and playlists are missing on the CDJ.
+
+- StemDock compares the content of both files. If the stem export is older, a notice appears at the top of the PREP page (a re-export without changes does not trigger it).
+- **Update stick** rebuilds `exstem.pdb` (the old one stays as `.bak`). Your layers and sample packs are kept, nothing is separated again. The notice then disappears.
+- Alternatively switch **STEM MODE off** on the player (UTILITY, takes effect after restart): it then reads the normal database again.
+- If tracks with layers are no longer in the rekordbox export, StemDock asks first (with the list of files). Only after **Update and delete** are their layers deleted from the stick; **Cancel** leaves everything as it is.
+
+## 3. Sampler: sample packs
+
+![Sampler](docs/screenshots/sampler-1-pack.png)
+
+1. **New / Edit:** *New* starts an empty pack. *Edit* opens a pack from the stick (it loads as soon as you pick it); **File…** opens any `.spk` from your computer.
+2. **Four slots:** drag a sound (WAV, AIFF, MP3) onto a slot or click it. Each slot has a **name** (max. 7 characters, upper case, shown on the player), its length and three buttons: **▶ preview**, **⟳ replace**, **✕ clear**.
+3. Sounds are converted to mono, 44.1 kHz, cut to at most 1.0 s and raised to −1 dBFS. The preview plays exactly what goes onto the stick.
+4. **Pack name:** becomes the title `SAMPLES - name` on the stick. Changing the name while editing saves a new pack (save as).
+5. **Use as default pack:** also writes `samples.spk`, which the player loads at start-up.
+6. **Save** (New) / **Update** (Edit): writes the pack; an existing pack is kept as `.bak`.
+
+## 4. Settings
 
 ![General and add-on](docs/screenshots/settings-1-general.png)
 
@@ -103,25 +123,208 @@ The **?** on every card shows a short help.
 ![Info and updates](docs/screenshots/settings-3-info.png)
 
 1. **Manual on GitHub:** opens this page.
-2. **Check for updates at start:** default **off**.
-3. **Check for updates:** only asks **github.com** for the latest version (betas included), downloads nothing.
+2. **Check for updates automatically:** default **off**. With the tick, StemDock only asks **github.com** for the latest version (betas included) at start. If a newer one exists, a notice with the release notes and a **Download** button appears at the top of the FIRMWARE and PREP pages (it opens the release page, StemDock downloads nothing itself). The **x** hides the notice for this session; it comes back at the next start.
+3. Without the tick, the notice at the top shows a slim **Check for updates** button (a request is only made then).
 4. **Version** of the app.
 
 ## On the player
 
-- **LOOP MODE 1x:** loop mode with pads. With **PAD MODE on**, the selector picks the pad mode **AUTO LOOP** (normal loop) / **JUMP / HOT CUE / SLICER**; push selects. The **title bar** shows the mode, coloured pad blocks are shown at the bottom.
-- **LOOP MODE 2x** (stem track, STEM MODE on): **stem mode**. The selector picks Vocal / Melody / Bass / Drums / Reset all; push mutes/unmutes or resets. The **title bar** shows the V/M/B/D values (e.g. `V100 M80 B100 D40`), faders are shown at the bottom.
-- **3rd press:** back to the normal view.
-- **INFO** shows the list on these pages (pad modes or stems); push in INFO works the same.
-- **BACK** opens Browse as usual. The selector zooms only on the normal view.
-- **UTILITY:** WAVEFORM COLOR, **PAD MODE** (default OFF), **STEM MODE** (default ON, takes effect after restart; OFF = pure CDJ, no stem database).
+The mod turns the CDJ-2000NXS into a player with stems, a sampler and pads. The pictures below are screen captures and photos taken straight from the deck. Buttons not listed here work as in the original.
+
+**Basics first:**
+
+- **SHIFT is the REC/CALL button.** Hold REC/CALL and press a second button. There is no SHIFT in BROWSE.
+- **Title bar** at the top: shows the chosen mode or the values.
+- **Fields at the bottom** (tiles or faders): you operate them on the **needle bar**.
+- **Stems display VMBD** (white box "Stems:" below the title bar): **green** = stem audible, **red and crossed out** = muted or level 0.
+
+### Views and mode selection
+
+| View | Open | Back |
+|---|---|---|
+| **PAD** (loop mode with pads, UTILITY PAD MODE on) | **LOOP MODE** | LOOP MODE or BACK (opens Browse) |
+| **STEM** (stem tracks only) | **SHIFT + TIME MODE** | BACK or SHIFT + TIME MODE again; LOOP MODE switches to PAD |
+| **SAMPLE** | **SHIFT + LOOP MODE** | BACK or SHIFT + LOOP MODE again; LOOP MODE switches to PAD |
+
+- **Turning the selector** picks a row of the menu (shown in the title bar), **pushing** switches it or triggers it.
+- **INFO** shows the menu list on these pages; pick with the selector.
+- **PAD:** AUTO LOOP, BEAT JUMP, KEY SHIFT, SLICER, HOT CUE, GATED CUE. **STEM:** ALL STEMS, VOCAL, MELODY, BASS, DRUM. **SAMPLE:** Sample 1..4, Sample Shoot, Sample 1..4 Step, Reset all, Volume, Offset.
+- **BACK** opens Browse as usual in the normal view and in PAD; in STEM and SAMPLE it goes back to the normal view.
+- **Loading a new track** switches PAD, STEM and SAMPLE back to the normal view by itself.
+- **TAG/REMOVE + BACK** is **Reset all**: stops all held samples.
+
+### Stems
+
+![Stem page ALL STEMS with four faders](docs/screenshots/cdj-stem-fader.png)
+
+**How to**
+
+- **SHIFT + TIME MODE** opens the STEM view (stem tracks only), row **ALL STEMS**.
+- The needle bar has four zones: Vocal, Melody, Bass, Drums. Touching a zone sets that stem's fader.
+- **Push the selector** on ALL STEMS = Reset all.
+- Muting works in every view with **SHIFT + HOT CUE A** (Vocal), **SHIFT + HOT CUE B** (Melody and Bass together) and **SHIFT + HOT CUE C** (Drums); press again = back on (4-stem tracks only).
+
+**What you see**
+
+- **Title bar:** the levels of the four stems (here `V35 M78 B62 D23`).
+- **Bottom:** four fader ramps labelled VOCAL, MELODY, BASS, DRUMS, bright up to the level.
+- **Stems display:** all four V M B D green, so all are audible.
+
+#### Echo Out
+
+![Vocal muted, Echo Out](docs/screenshots/cdj-echo-out.png)
+
+**How to**
+
+- Pick the row **VOCAL**, **MELODY**, **BASS** or **DRUM**.
+- **Needle bar field 8 (ECHO)** or **push the selector**: the stem is muted and rings out as an echo. Again = back on, the echo is gone at once.
+- **SHIFT + HOT CUE A / B / C** also triggers the echo.
+- UTILITY **ECHO OUT** sets the echo spacing: 1 (one beat), 3/4, 1/2 or OFF (no echo).
+
+**What you see**
+
+- **Title bar:** `Voff ... – Vocal`: vocal is off, the chosen row follows.
+- **Stems display:** the V is red and crossed out.
+- **Bottom:** tiles `1/16 1/8 1/4 1/2 1` (bounce), next to them the level ramp of the stem (fields 6 and 7) and the **ECHO** field (field 8).
+
+#### Bounce loop
+
+![Bounce loop on drums, 1/4 active](docs/screenshots/cdj-bounce-loop.png)
+
+**How to**
+
+- Pick the stem's row (here DRUM), then hold **needle bar field 1 to 5**: a loop of **1/16, 1/8, 1/4, 1/2 or 1 beat** on that stem only. The other stems keep playing.
+- **Hold the pad:** the loop keeps coming back while you hold.
+- **Latch:** also press **TAG/REMOVE** (or **TAG/REMOVE + pad**); the loop keeps running without your finger. The same pad again stops it.
+- Stem tracks with a known BPM only; only one loop runs at a time. Changing the track stops it.
+
+**What you see**
+
+- **Title bar:** levels and chosen stem (here `V98 ... – Drum`).
+- **Bottom:** the active tile (here `1/4`) is filled green.
+
+#### Filter per stem
+
+- In the STEM view with **one stem chosen** (not ALL STEMS) the knobs **TOUCH/BRAKE** and **RELEASE/START** act as a filter on that stem.
+- **TOUCH/BRAKE:** centre (about 12 o'clock) = off, left **low-pass**, right **high-pass**. **RELEASE/START:** resonance.
+- While the filter is on, the two knobs do not have their original function (vinyl brake / release). UTILITY **STEM FX** (ON/OFF) switches this off.
+
+### Sampler
+
+The samples come from the sample pack (`samples.spk`) on the stick. **SHIFT + LOOP MODE** opens the SAMPLE view. With UTILITY **SAMPLE MODE** OFF the sampler pads are locked.
+
+![Step sequencer on the needle bar](docs/screenshots/cdj-step-sequencer.png)
+
+**How to (step sequencer)**
+
+- Pick the row **Sample 1 Step** to **Sample 4 Step**.
+- The needle bar shows **16 fields** (one bar, sixteenth notes). **Tapping** switches a step on or off.
+- The sample plays **only on the set steps**. **Step 1 = start of the bar** per the track's beat grid, steps 5, 9, 13 = beat 2, 3, 4.
+- If all steps of a lane are cleared, the lane goes silent. **Reset all** (push the selector on the row, or TAG/REMOVE + BACK) clears all steps.
+- Needs a stem track with a valid beat grid and loaded samples.
+
+**What you see**
+
+- **Title bar:** the sample's name with STEP (here `STEP KICK`; without names in the pack it reads `SAMPLE n STEP`).
+- **Needle bar:** active steps are **high**, inactive ones **low**; the colour changes per beat (4 fields).
+
+![Sample Shoot](docs/screenshots/cdj-sample-shoot.png)
+
+**How to (Sample Shoot)**
+
+- Pick the row **Sample Shoot**. The needle bar has **4 zones** = sample 1..4.
+- **Touching plays the sample at once, once to the end**; letting go does not stop it. Touching again restarts it.
+- One finger at a time.
+
+**What you see**
+
+- Four big tiles with the sample names (here `KICK CLAP SNARE HIHAT`); the touched one is filled green.
+
+**More rows**
+
+- **Sample 1..4:** pick a sample. The needle bar plays it in time while your finger is down (field 1..8 = spacing 1/32 to 4 beats). **Hold TAG/REMOVE + field** holds the sample (keeps running without your finger); the same field again stops it.
+- **Volume:** four fader zones on the needle bar = volume of sample 1..4 (default 100 %). The title bar shows the four percentages.
+- **Offset:** your finger on the needle bar sets the offset of the samples to the beat, **±20 ms** in steps of 0.1 ms (left = earlier, right = later, centre = 0).
+- A **limiter** works on the sum of the four samples; it is always on and has no button.
+
+### Pads
+
+**PAD view:** press **LOOP MODE** (UTILITY PAD MODE on). Turning the selector or INFO picks the pad mode, **needle bar fields 1..8** are the pads.
+
+#### Key shift
+
+![Key shift +2](docs/screenshots/cdj-key-shift.png)
+
+**How to**
+
+- Pick the mode **KEY SHIFT** and tap the **needle bar**: 13 equally wide fields = **-6 to +6 semitones**, centre = 0 = off. The step stays after you let go.
+- **Global:** **TAG/REMOVE + turn the SELECTOR** shifts the key on the whole play screen (normal, PAD, STEM, SAMPLE), **TAG/REMOVE + push the SELECTOR** resets to 0.
+- Changing the track resets key shift to 0.
+
+**What you see**
+
+- **Title bar:** `KEY SHIFT +2`.
+- The **key at the top right** (Camelot and classic) changes at once.
+
+#### Beat jump
+
+![Beat jump](docs/screenshots/cdj-beat-jump.png)
+
+- Pick the mode **BEAT JUMP**. The eight pads jump by **-16, -8, -4, -1, +1, +4, +8, +16 beats**; the tiles carry these values.
+
+#### Slicer
+
+![Slicer](docs/screenshots/cdj-slicer.png)
+
+- Pick the mode **SLICER**. Press a pad = jump to the slice (beat k of the 8-beat window, same spot within the beat).
+- **Hold** the pad: after the jump a loop of **1 beat** runs; letting go ends it and the track plays on.
+- The **eight coloured fields** at the bottom are the slices.
+
+#### Hot cue and gated cue
+
+- **HOT CUE:** the tiles read A, B, C (hot cues) and M1 to M5 (memory cues).
+- **GATED CUE:** pad 1..8 = hot cue A..H. Press a pad = jump to the hot cue and play; hold = it plays; let go = pause.
+
+### Display
+
+![3-band waveform](docs/screenshots/cdj-3band-waveform.png)
+
+**WAVEFORM** (UTILITY): **BLUE** (original blue wave), **RGB** (original colour wave) or **3 BAND**. With **3 BAND** detail and overview show three layers: **bass blue, mids amber, highs white**. The choice applies at once to the detail wave and the stacked waveform; the overview follows when the track is loaded next.
+
+![Stacked waveform (photo)](docs/screenshots/cdj-stacked-waveform.png)
+
+**Stacked waveform:** on top the wave of the **other player** (partner), below it your own detail waveform, with live pitch scaling. The master player number and the bars are on the left. It follows the WAVEFORM choice (3 BAND, RGB, BLUE). A photo from the deck; the title is blurred.
+
+![Phase meter (photo)](docs/screenshots/cdj-phase-meter.png)
+
+**PHASE METER** (UTILITY, default **STACKED**):
+
+- **TYPE 1** = original bars.
+- **TYPE 2** = beat-grid ticks in the style of the CDJ-2000NXS2: partner on top in orange, your own deck below in blue, downbeats red. You see whether both decks run in time (photo).
+- **STACKED** = stacked waveform as above.
+
+### UTILITY rows of the mod
+
+| Row | Default | Effect |
+|---|---|---|
+| WAVEFORM | 3 BAND | BLUE / RGB / 3 BAND |
+| PAD MODE | OFF | pads in loop mode |
+| STEM MODE | ON | play stem tracks; takes effect after restart. OFF = pure CDJ without stem database. PAD MODE and STEM MODE are independent |
+| SAMPLE MODE | ON | OFF locks the sampler pads |
+| ECHO OUT | 1 | echo spacing: 1, 3/4, 1/2 or OFF |
+| PHASE METER | STACKED | TYPE 1 / TYPE 2 / STACKED |
+| STEM FX | ON | OFF: the knobs work as in the original, the stem filter is off |
+
+### FLAC
+
+- **FLAC playback:** the player plays FLAC tracks directly (16/24 bit, 44.1/48 kHz, block size up to 4608) without reload stutter; other FLAC is rejected. With **STEM MODE on**, bring the stick up to date with **Update stick** so new FLAC tracks show up.
 
 ## Known limits
 
 - **BETA**, not everything tested on hardware
 - Always exactly **4 layers** per track
 - Separating needs the add-on package, Python 3.10 to 3.12 and time
-- Windows untested, app only ad-hoc signed
+- Windows: app not built and not tested by us; the Mac apps are only ad-hoc signed
 
 ## Thanks
 
