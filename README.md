@@ -1,6 +1,6 @@
 <img src="docs/logo.svg" alt="CNE" width="56" align="right">
 
-# StemDock 0.9 (BETA)
+# StemDock 0.23 (BETA)
 
 Free helper tool for the **Pioneer CDJ-2000NXS**.
 
@@ -85,7 +85,8 @@ The **?** on every card shows a short help.
 
 - Tracks with layers are in the playlist folder **STEMS**.
 - **Remove** deletes only the layers of one track.
-- **Space:** about **53 MB per minute** of music on the stick (measured: 270 MB for 5:06).
+- **Space:** about **30 MB per minute** of music on the stick (measured: 158 MB for 5:07; the layers are packed without loss).
+- **Tracks from StemDock 0.22 and older** still have the old, larger format, which the firmware of this version no longer reads. Choose the stick in PREP and click **Convert to STM5**: the layers are converted without loss, nothing has to be separated again. Very old layers (0.14 to 0.19) have to be separated again. Firmware and stick belong together: flash the new firmware first, then convert the stick.
 
 ## Update the stick (after a new rekordbox export)
 
@@ -203,11 +204,37 @@ The mod turns the CDJ-2000NXS into a player with stems, a sampler and pads. The 
 - **Title bar:** levels and chosen stem (here `V98 ... – Drum`).
 - **Bottom:** the active tile (here `1/4`) is filled green.
 
-#### Filter per stem
+#### MASTER FX
 
-- In the STEM view with **one stem chosen** (not ALL STEMS) the knobs **TOUCH/BRAKE** and **RELEASE/START** act as a filter on that stem.
-- **TOUCH/BRAKE:** centre (about 12 o'clock) = off, left **low-pass**, right **high-pass**. **RELEASE/START:** resonance.
-- While the filter is on, the two knobs do not have their original function (vinyl brake / release). UTILITY **STEM FX** (ON/OFF) switches this off.
+- Requires UTILITY **FX MODE = ON** (when OFF, **DISC EJECT** and both knobs work as in the original firmware; the power-on bootloader combo `USB STOP + EJECT` always works).
+- **Important (STM5):** After flashing this firmware, existing stems must be converted once: **PREP > Convert to STM5** (without loss, no new separation). The new `.cst` files are smaller; the previous stem format no longer works on the player.
+- **Button combinations:**
+  - **DISC EJECT:** toggles the chosen master effect globally (works everywhere, including BROWSE, INFO, STEM and SAMPLE; LED lights while active). **M ECHO** runs only while **DISC EJECT** is held.
+  - **SHIFT + DISC EJECT** or **TAG/REMOVE + DISC EJECT:** opens/closes the FX menu (**turn SELECTOR** for `FX 1` / `FX 2` / `ROUTE`).
+  - **Hold TAG/REMOVE + ◀ / ▶ (CUE/LOOP CALL):** previous / next effect (`FX 1` → `FX 2`).
+  - **Hold TAG/REMOVE + turn SELECTOR:** **DRY/WET** in 5% steps (0..100%; shown live in the compact top-right header bar in `BROWSE`, `TAG LIST` and `INFO`).
+  - **Hold TAG/REMOVE + SYNC (BEAT SYNC):** toggle FX beat sync (`SYNC` green / `FREE` grey).
+  - **SHIFT (REC/CALL) + turn / push SELECTOR:** global **Key Shift** (`-6..+6` semitones / reset to `0`, independent of `FX MODE`, in every view).
+- **Pages & DRY/WET curve (with a 50% center tick in all 3 displays: ramp, right FX HUD bar and `BROWSE` mini bar):**
+  - **FX 1 (Send / reverb & echo effects, DJM DRY/WET):** `ECHO`, `F ECHO`, `M ECHO`, `REVERB`, `SPIRAL`. From `0..50%`, dry stays at 100% and wet rises to 100% (`50%` = both full). From `50..100%`, dry smoothly drops to 0% (`100%` = pure effect wash; with `SMPL` the main track stays dry; turning off / releasing `M ECHO` / returning `F ECHO` to centre fades dry smoothly back to 100%).
+  - **FX 2 (Insert effects, classic DRY/WET):** `FILTER`, `SWIRL`, `TREM`, `DRIVE`, `NOISE` (0..100% blend).
+  - **ROUTE:** `ALL`, `VOCAL`, `MEL`, `BASS`, `DRUM`, `SMPL` (active targets green; on non-stem tracks any stem choice acts as `ALL`).
+- **The 10 effects & knobs** (`TOUCH/BRAKE` = Knob 1, `RELEASE/START` = Knob 2; shown live in the FX HUD on the right):
+
+| Page | Effect | Knob 1 (`TOUCH/BRAKE`) | Knob 2 (`RELEASE/START`) | Notes |
+|---|---|---|---|---|
+| **FX 1** | **ECHO** | `TIME` (`1/8B..1B` / `60..700 ms`) | `MIX/FB` (send + feedback) | DJM + tail |
+| **FX 1** | **F ECHO** | `LP/HP` (smooth onset off centre) | `TIME` (beats / ms) | DJM + tail |
+| **FX 1** | **M ECHO** | `TIME` (`1/8..1B` / `30..740 ms`) | `FB` (feedback) | DJM + tail, momentary on `EJECT` |
+| **FX 1** | **REVERB** | `DN/UP` (dark / bright club hall) | `DECAY` (rich club tail) | DJM + tail |
+| **FX 1** | **SPIRAL** | `TIME` (beats / ms) | `MIX/FB` (send + feedback) | DJM + tail |
+| **FX 2** | **FILTER** | `LP/HP` (low/high pass, off at centre) | `CHAR` (club resonance up to `Q = 5.0` → band pass) | classic DRY/WET |
+| **FX 2** | **SWIRL** | `DEPTH` (depth + feedback) | `SPEED` (bars / Hz) | classic DRY/WET, full mix only |
+| **FX 2** | **TREM** | `SHAPE` (smooth → chopper) | `RATE` (`1/1..1/16` / `1..20 Hz`) | classic DRY/WET |
+| **FX 2** | **DRIVE** | `HARD` (kick distortion, 8 steps) | `TON` (dark → bright) | classic DRY/WET (`SMPL` / `DRUM` / mix) |
+| **FX 2** | **NOISE** | `RISE` (noise level) | `PUMP` (steady / `1/4` / `1/8` / `1/16`) | classic DRY/WET |
+
+- Echo and reverb tails (`FX 1`) ring out smoothly on stop or switch; during vinyl-brake pause on a stem, the echo slows down with the track.
 
 ### Sampler
 
@@ -244,6 +271,7 @@ The samples come from the sample pack (`samples.spk`) on the stick. **SHIFT + LO
 
 - **Sample 1..4:** pick a sample. The needle bar plays it in time while your finger is down (field 1..8 = spacing 1/32 to 4 beats). **Hold TAG/REMOVE + field** holds the sample (keeps running without your finger); the same field again stops it.
 - **Volume:** four fader zones on the needle bar = volume of sample 1..4 (default 100 %). The title bar shows the four percentages.
+- **Pitch:** 25 fields on the needle bar = **-12 to +12 semitones** shared across all samples (centre = 0).
 - **Offset:** your finger on the needle bar sets the offset of the samples to the beat, **±20 ms** in steps of 0.1 ms (left = earlier, right = later, centre = 0).
 - A **limiter** works on the sum of the four samples; it is always on and has no button.
 
@@ -258,7 +286,7 @@ The samples come from the sample pack (`samples.spk`) on the stick. **SHIFT + LO
 **How to**
 
 - Pick the mode **KEY SHIFT** and tap the **needle bar**: 13 equally wide fields = **-6 to +6 semitones**, centre = 0 = off. The step stays after you let go.
-- **Global:** **TAG/REMOVE + turn the SELECTOR** shifts the key on the whole play screen (normal, PAD, STEM, SAMPLE), **TAG/REMOVE + push the SELECTOR** resets to 0.
+- **Global:** **SHIFT (REC/CALL) + turn the SELECTOR** shifts the key anywhere (including BROWSE, INFO, TAG LIST), **SHIFT + push the SELECTOR** resets to 0.
 - Changing the track resets key shift to 0.
 
 **What you see**
@@ -313,7 +341,7 @@ The samples come from the sample pack (`samples.spk`) on the stick. **SHIFT + LO
 | SAMPLE MODE | ON | OFF locks the sampler pads |
 | ECHO OUT | 1 | echo spacing: 1, 3/4, 1/2 or OFF |
 | PHASE METER | STACKED | TYPE 1 / TYPE 2 / STACKED |
-| STEM FX | ON | OFF: the knobs work as in the original, the stem filter is off |
+| FX MODE | ON | ON: MASTER FX via DISC EJECT, SHIFT/TAG+EJECT, TAG shortcuts and both knobs; OFF: original function |
 
 ### FLAC
 

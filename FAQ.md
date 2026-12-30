@@ -133,6 +133,35 @@ Auf Macs ohne Entwickler-Tools ist `ffmpeg` standardmäßig nicht vorinstalliert
   ```
 * **Option B:** Lade das `ffmpeg`-ZIP von [gyan.dev/ffmpeg/builds/](https://www.gyan.dev/ffmpeg/builds/) herunter und kopiere `ffmpeg.exe` direkt in denselben Ordner wie `StemDock.exe`.
 
+### 6. Neue Titel oder Playlisten fehlen am CDJ (STEM MODE an)
+
+#### Ursache:
+Mit **STEM MODE an** liest der Player `PIONEER/rekordbox/exstem.pdb` statt `export.pdb`. Diese Datei schreibt nur StemDock, als Momentaufnahme des damaligen Exports. Hast du danach neu aus rekordbox exportiert, fehlen neue Titel und Playlisten.
+
+#### Lösung:
+* In StemDock den Stick wählen. Ist der Stem-Export älter als der rekordbox-Export, erscheint oben auf der PREP-Seite ein Hinweis: **Stick aktualisieren** klicken. Layer und Sample-Packs bleiben, die alte `exstem.pdb` bleibt als `.bak`. Stehen Titel mit Layern nicht mehr im Export, fragt StemDock vor dem Löschen deren Layer nach. Das gilt auch für neue **FLAC-Titel** (16/24 Bit, 44,1/48 kHz, Blockgröße bis 4608, anderes FLAC wird abgelehnt). Wer mit 0.15/0.16 aktualisiert hat und am CDJ „communication error“ sieht: mit 0.17 oder neuer noch einmal **Stick aktualisieren**.
+* Oder am Player in UTILITY **STEM MODE aus** (wirkt nach Neustart): dann zeigt er den normalen Export ohne Stems.
+
+---
+
+### 7. Alte Stem-Titel (aus 0.22 oder älter) spielen nur noch als normale Titel
+
+#### Ursache:
+Seit **StemDock 0.23** nutzt die Firmware ausschließlich das verlustfrei gepackte Format **STM5** (~30 statt 53 MB je Minute). Ältere `.cst`-Dateien (Format aus 0.22 oder älter) werden am CDJ wie normale 16-Bit-AIFF-Titel ohne Stems abgespielt.
+
+#### Lösung:
+* Wähle den Stick in StemDock (PREP) und klicke im Hinweis auf **Auf STM5 umwandeln**: die Layer werden verlustfrei umgewandelt, neu trennen ist nicht nötig. Nur sehr alte Layer (0.14 bis 0.19) müssen neu getrennt werden.
+
+---
+
+### 8. DISC EJECT wirft keine CD aus / TOUCH/BRAKE & RELEASE/START ändern keine Vinyl-Geschwindigkeit
+
+#### Ursache:
+In `UTILITY` ist **FX MODE = ON** aktiv. Dann schaltet **DISC EJECT** den gewählten **MASTER FX** an/aus (LED leuchtet bei aktivem Effekt), und beide Regler steuern die Effektparameter (die zuletzt eingestellten Vinyl-Brake-Werte bleiben eingefroren gespeichert).
+
+#### Lösung:
+* Schalte in `UTILITY` **FX MODE** auf **OFF**: dann arbeiten **DISC EJECT** und beide Regler wieder wie im Original (auch die Bootloader-Kombination `USB STOP + EJECT` beim Einschalten funktioniert immer). Zum Ändern der gespeicherten Vinyl-Brake-Werte kurz auf `OFF`, Regler einstellen, wieder auf `ON`.
+
 ---
 
 <a name="english"></a>
@@ -248,3 +277,34 @@ On standard Mac or Windows systems, `ffmpeg` is not preinstalled.
   winget install Gyan.FFmpeg
   ```
 * **Option B:** Download prebuilt ffmpeg from [gyan.dev/ffmpeg/builds/](https://www.gyan.dev/ffmpeg/builds/) and place `ffmpeg.exe` directly in the same folder as `StemDock.exe`.
+
+---
+
+### 6. New tracks or playlists are missing on the CDJ (STEM MODE on)
+
+#### Cause:
+With **STEM MODE on**, the player reads `PIONEER/rekordbox/exstem.pdb` instead of `export.pdb`. Only StemDock writes this file, as a snapshot of the export at that time. If you exported again from rekordbox afterwards, new tracks and playlists are missing.
+
+#### Solution:
+* Choose the stick in StemDock. If the stem export is older than the rekordbox export, a notice appears at the top of the PREP page: click **Update stick**. Layers and sample packs are kept, the old `exstem.pdb` stays as `.bak`. If tracks with layers are no longer in the export, StemDock asks before deleting their layers. The same applies to new **FLAC tracks** (16/24 bit, 44.1/48 kHz, block size up to 4608, other FLAC is rejected). If you updated with 0.15/0.16 and the CDJ shows "communication error": click **Update stick** once more with 0.17 or newer.
+* Or switch **STEM MODE off** in UTILITY on the player (takes effect after restart): it then shows the normal export without stems.
+
+---
+
+### 7. Older stem tracks (from 0.22 or older) play only as normal tracks
+
+#### Cause:
+Since **StemDock 0.23**, the firmware exclusively reads the losslessly packed **STM5** format (~30 instead of 53 MB per minute). Older `.cst` files (format from 0.22 or earlier) play on the CDJ as normal 16-bit AIFF tracks without stems.
+
+#### Solution:
+* Pick the stick in StemDock (PREP) and click **Convert to STM5** in the notice: the layers are converted without loss, no new separation needed. Only very old layers (0.14 to 0.19) have to be separated again.
+
+---
+
+### 8. DISC EJECT does not eject CDs / TOUCH/BRAKE & RELEASE/START do not change vinyl speed
+
+#### Cause:
+`UTILITY` -> **FX MODE = ON** is active. In this mode **DISC EJECT** toggles the selected **MASTER FX** (its LED lights while active) and both knobs control the effect parameters (the vinyl brake values active when switching to ON stay saved).
+
+#### Solution:
+* Switch **FX MODE** to **OFF** in `UTILITY` to restore the original **DISC EJECT** and vinyl-brake behaviour (the power-on bootloader combo `USB STOP + EJECT` always works). To update the saved vinyl-brake levels, switch to `OFF`, adjust both knobs, and switch back to `ON`.
